@@ -83,7 +83,7 @@ The chart is saved as `population_chart.png`.
 
 ## Video Demo
 
-Video link: TO BE ADDED
+Video demonstration is not available at this time.
 
 ## Author
 
