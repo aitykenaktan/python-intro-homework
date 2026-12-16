@@ -1,5 +1,6 @@
 import os
 import requests
+import matplotlib.pyplot as plt
 
 
 def fetch_data(url, api_key, offset):
@@ -32,10 +33,10 @@ def parse_countries(data):
         capital = capitals[0].get("name", "N/A") if capitals else "N/A"
 
         countries.append({
-            "name": item.get("names", {}).get("common", "N/A"),
+            "name": item.get("names", {}).get("common") or "N/A",
             "capital": capital,
-            "region": item.get("region", "N/A"),
-            "population": item.get("population", 0)
+            "region": item.get("region") or "N/A",
+            "population": item.get("population") or 0
         })
 
     return countries
@@ -75,6 +76,44 @@ def show_countries(countries):
         )
 
 
+def create_population_chart(countries):
+    if not countries:
+        print("No data available for visualization.")
+        return None
+
+    top_countries = sorted(
+        countries,
+        key=lambda country: country["population"],
+        reverse=True
+    )[:10]
+
+    names = [country["name"] for country in top_countries]
+
+    populations = [
+        country["population"] / 1000000
+        for country in top_countries
+    ]
+
+    plt.figure(figsize=(12, 6))
+    plt.bar(names, populations, color="steelblue")
+
+    plt.title("Top 10 Countries by Population")
+    plt.xlabel("Country")
+    plt.ylabel("Population (millions)")
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
+
+    output_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "population_chart.png"
+    )
+
+    plt.savefig(output_path, dpi=300)
+    plt.close()
+
+    return output_path
+
+
 def main():
     api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
@@ -95,20 +134,24 @@ def main():
         print("\n=== Country Explorer ===")
         print("1. Search by name")
         print("2. Filter by region")
-        print("3. Quit")
+        print("3. Create population chart")
+        print("4. Quit")
 
-        choice = input("Choose an option (1-3): ").strip()
+        choice = input("Choose an option (1-4): ").strip()
 
         if choice == "1":
             search = input("Search: ").strip().lower()
+
             matches = [
                 country for country in countries
                 if search in country["name"].lower()
             ]
+
             show_countries(matches)
 
         elif choice == "2":
             region = input("Region: ").strip().lower()
+
             matches = sorted(
                 [
                     country for country in countries
@@ -117,14 +160,21 @@ def main():
                 key=lambda country: country["population"],
                 reverse=True
             )
+
             show_countries(matches)
 
         elif choice == "3":
+            chart_path = create_population_chart(countries)
+
+            if chart_path:
+                print(f"Chart saved to: {chart_path}")
+
+        elif choice == "4":
             print("Goodbye!")
             break
 
         else:
-            print("Invalid option. Please choose 1, 2, or 3.")
+            print("Invalid option. Please choose 1, 2, 3, or 4.")
 
 
 if __name__ == "__main__":
