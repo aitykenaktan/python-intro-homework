@@ -1,56 +1,90 @@
-# python-intro-homework
+# Country Explorer
 
-This is your homework repository for the Python Intro course. Each week you'll add your assignment here alongside starter data files provided by the course.
+## Project Description
 
-## Repository Structure
+Country Explorer is a Python command-line application
+that allows users to explore country information using
+the REST Countries API.
 
+## API Used
+
+REST Countries API v5.
+
+The application retrieves country names, capitals,
+regions, and population data.
+
+## Installation
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
 ```
-python-intro-homework/
-  week-1/
-    data/               ← starter files provided for you
-  week-2/
-    data/
-  ...
-  week-7/
-    data/
-      expenses.csv
-      notes.txt
-      students.csv
-    assignment-7/       ← your work goes here
-      warmup1.py
-      warmup2.py
-      ...
+
+Set your API key:
+
+```bash
+export RESTCOUNTRIES_API_KEY="your_api_key"
 ```
 
-Each week's `data/` folder contains any files your assignments need — CSVs, text files, and other resources. **Do not edit files in `data/`.** Your work lives in your `assignment-[#]` folder. Blank folders have a `.gitkeep` — don't worry about deleting this, it's just a placeholder.
+Run the application:
 
-## Your Workflow Each Week
+```bash
+python3 main.py
+```
 
-1. Pull the latest from `main` so you have the week's data files:
-   ```bash
-   git checkout main
-   git pull origin main
-   ```
-2. Create a new branch for the week's assignment:
-   ```bash
-   git checkout -b assignment-[#]
-   ```
-3. Create your working folder inside the week's folder:
-   ```bash
-   mkdir week-[#]/assignment-[#]
-   cd week-[#]/assignment-[#]
-   ```
-4. Write your code there. Reference data files using a relative path — for example:
-   ```python
-   with open("../data/expenses.csv", "r") as file:
-       ...
-   ```
-   The `..` moves up one level from your `assignment-[#]` folder to the `week-[#]` folder, then into `data/`. Each week's assignment instructions will show you the exact paths to use.
+## Features
 
-5. Commit and push your branch, then open a pull request from `assignment-[#]` into `main`. Submit the PR link (not the repo link) in the LMS.
+1. Search for countries by name.
+2. Filter countries by region.
+3. Create a population chart.
+4. Exit the application.
 
-## What to Submit
+The program also handles API connection errors,
+missing information, and invalid menu choices.
 
-Your pull request should contain only your `.py` files and any output files your programs generate (like `food_report.txt`). It should not include changes to files in `data/`.
+## Final Project Part II
 
-The PR URL should look like `github.com/your-username/python-intro-homework/pull/[number]`, *not the link to your repo homepage*.
+Option A — Data Visualization.
+
+This extension uses matplotlib to visualize population
+data retrieved from the REST Countries API.
+
+## Visualization
+
+The chart answers the following question:
+
+Which ten countries have the largest populations?
+
+The program sorts countries by population and displays
+the ten most populated countries in a bar chart.
+
+The main takeaway is that India and China have
+significantly larger populations than the other
+countries displayed in the chart.
+
+I chose a bar chart because it makes comparing
+population sizes easy and clear.
+
+Population values are displayed in millions.
+
+The chart is saved as `population_chart.png`.
+
+![Population Chart](population_chart.png)
+
+## Technologies Used
+
+- Python
+- Requests
+- Matplotlib
+- REST Countries API
+- OS module
+- Git and GitHub
+
+## Video Demo
+
+Video demonstration is not available at this time.
+
+## Author
+
+Aktan Kassen
